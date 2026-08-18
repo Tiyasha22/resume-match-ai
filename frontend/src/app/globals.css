@@ -1,0 +1,39 @@
+@import "tailwindcss";
+
+/*
+ * The whole palette lives here as Tailwind v4 theme tokens, so every colour in
+ * the app is referenced by name (bg-canvas, text-ink, border-line) instead of
+ * a hex value scattered through the components.
+ *
+ * Warm, light, no gradients — the tool is the focus, not the chrome.
+ */
+@theme {
+  --color-canvas: #fffdf6; /* page background */
+  --color-surface: #faf6e9; /* cards and inset panels */
+  --color-accent: #ddeb9d; /* light accent: badges, track fills */
+  --color-primary: #a0c878; /* buttons, score ring, bars */
+  --color-primary-dark: #86ae5e; /* hover / focus state */
+  --color-ink: #2c3524; /* body text */
+  --color-muted: #6e7a62; /* secondary text */
+  --color-line: #e6e2cd; /* borders */
+
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  background-color: var(--color-canvas);
+}
+
+body {
+  background-color: var(--color-canvas);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* One visible focus style for every interactive element. */
+:where(a, button, input, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--color-primary-dark);
+  outline-offset: 2px;
+  border-radius: 0.5rem;
+}
