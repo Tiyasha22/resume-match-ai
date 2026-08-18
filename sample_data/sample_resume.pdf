@@ -1,0 +1,177 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [5 0 R 7 0 R] /Count 2 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Length 2811 >>
+stream
+BT
+/F1 11 Tf
+1 0 0 1 54 738 Tm
+14 TL
+(ALEX MORGAN) Tj
+T*
+(Full-Stack Software Engineer) Tj
+T*
+(alex.morgan@example.com | \(555\) 014-2288 | San Diego, CA) Tj
+T*
+(github.com/example-alexmorgan | linkedin.com/in/example-alexmorgan) Tj
+T*
+() Tj
+T*
+(SUMMARY) Tj
+T*
+(Full-stack engineer with 6 years of professional experience building) Tj
+T*
+(customer-facing web applications and the REST APIs behind them. Comfortable) Tj
+T*
+(owning a feature from database schema through to the React interface.) Tj
+T*
+() Tj
+T*
+(EXPERIENCE) Tj
+T*
+() Tj
+T*
+(Senior Software Engineer) Tj
+T*
+(Harborline Analytics, San Diego, CA | March 2022 - Present) Tj
+T*
+(- Rebuilt the customer reporting dashboard in React and TypeScript, cutting) Tj
+T*
+(  median page load from 4.1s to 1.3s for roughly 22,000 monthly users.) Tj
+T*
+(- Designed and shipped 30+ REST API endpoints in Python using FastAPI,) Tj
+T*
+(  including the billing and export services consumed by the mobile client.) Tj
+T*
+(- Introduced Pydantic request and response models across the API, which) Tj
+T*
+(  removed an entire class of production serialization bugs.) Tj
+T*
+(- Set up GitHub Actions pipelines running lint, type checks and tests on every) Tj
+T*
+(  pull request; reduced failed deploys from about 3 per month to under 1.) Tj
+T*
+(- Mentored two junior engineers through their first six months, including) Tj
+T*
+(  weekly code review sessions.) Tj
+T*
+() Tj
+T*
+(Software Engineer) Tj
+T*
+(Northgate Retail Systems, Remote | July 2019 - February 2022) Tj
+T*
+(- Built inventory and order-management features in JavaScript, React and) Tj
+T*
+(  Node.js for a platform serving 400+ retail locations.) Tj
+T*
+(- Wrote the PostgreSQL queries and schema migrations behind the reporting) Tj
+T*
+(  module, including the indexes that took a nightly report from 40 minutes) Tj
+T*
+(  to under 5.) Tj
+T*
+(- Integrated three third-party payment and shipping APIs, handling retries,) Tj
+T*
+(  idempotency keys and partial failures.) Tj
+T*
+(- Raised backend unit test coverage from 34% to 78% using pytest.) Tj
+T*
+() Tj
+T*
+(Junior Web Developer) Tj
+T*
+(Bayside Digital Studio, San Diego, CA | June 2018 - June 2019) Tj
+T*
+(- Built responsive marketing sites in HTML, CSS and JavaScript for small) Tj
+T*
+(  business clients.) Tj
+T*
+(- Maintained a shared component library used across nine client projects.) Tj
+T*
+() Tj
+T*
+(PROJECTS) Tj
+T*
+() Tj
+T*
+(ResumeMatch AI \(2025\)) Tj
+T*
+(- Full-stack tool that compares a resume against a job description. Next.js) Tj
+T*
+(  and TypeScript frontend, FastAPI backend, Google Gemini for structured) Tj
+T*
+(  extraction, deterministic scoring in Python.) Tj
+T*
+() Tj
+T*
+(Tidepool \(2023\)) Tj
+T*
+(- Open-source CLI for seeding local PostgreSQL databases from JSON fixtures.) Tj
+T*
+(  Roughly 340 GitHub stars.) Tj
+T*
+() Tj
+T*
+(SKILLS) Tj
+T*
+ET
+endstream
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 4 0 R >>
+endobj
+6 0 obj
+<< /Length 417 >>
+stream
+BT
+/F1 11 Tf
+1 0 0 1 54 738 Tm
+14 TL
+(Languages: JavaScript, TypeScript, Python, SQL, HTML, CSS) Tj
+T*
+(Frontend: React, Next.js, Tailwind CSS, Redux) Tj
+T*
+(Backend: FastAPI, Node.js, Express, REST API design) Tj
+T*
+(Data: PostgreSQL, Redis, SQLAlchemy) Tj
+T*
+(Tools: Git, GitHub Actions, pytest, Jest, Figma) Tj
+T*
+() Tj
+T*
+(EDUCATION) Tj
+T*
+(B.S. Computer Science) Tj
+T*
+(San Diego State University, 2018) Tj
+T*
+ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 6 0 R >>
+endobj
+xref
+0 8
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000121 00000 n 
+0000000218 00000 n 
+0000003081 00000 n 
+0000003207 00000 n 
+0000003675 00000 n 
+trailer
+<< /Size 8 /Root 1 0 R >>
+startxref
+3801
+%%EOF

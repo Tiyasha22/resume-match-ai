@@ -1,0 +1,63 @@
+ALEX MORGAN
+Full-Stack Software Engineer
+alex.morgan@example.com | (555) 014-2288 | San Diego, CA
+github.com/example-alexmorgan | linkedin.com/in/example-alexmorgan
+
+SUMMARY
+Full-stack engineer with 6 years of professional experience building
+customer-facing web applications and the REST APIs behind them. Comfortable
+owning a feature from database schema through to the React interface.
+
+EXPERIENCE
+
+Senior Software Engineer
+Harborline Analytics, San Diego, CA | March 2022 - Present
+- Rebuilt the customer reporting dashboard in React and TypeScript, cutting
+  median page load from 4.1s to 1.3s for roughly 22,000 monthly users.
+- Designed and shipped 30+ REST API endpoints in Python using FastAPI,
+  including the billing and export services consumed by the mobile client.
+- Introduced Pydantic request and response models across the API, which
+  removed an entire class of production serialization bugs.
+- Set up GitHub Actions pipelines running lint, type checks and tests on every
+  pull request; reduced failed deploys from about 3 per month to under 1.
+- Mentored two junior engineers through their first six months, including
+  weekly code review sessions.
+
+Software Engineer
+Northgate Retail Systems, Remote | July 2019 - February 2022
+- Built inventory and order-management features in JavaScript, React and
+  Node.js for a platform serving 400+ retail locations.
+- Wrote the PostgreSQL queries and schema migrations behind the reporting
+  module, including the indexes that took a nightly report from 40 minutes
+  to under 5.
+- Integrated three third-party payment and shipping APIs, handling retries,
+  idempotency keys and partial failures.
+- Raised backend unit test coverage from 34% to 78% using pytest.
+
+Junior Web Developer
+Bayside Digital Studio, San Diego, CA | June 2018 - June 2019
+- Built responsive marketing sites in HTML, CSS and JavaScript for small
+  business clients.
+- Maintained a shared component library used across nine client projects.
+
+PROJECTS
+
+ResumeMatch AI (2025)
+- Full-stack tool that compares a resume against a job description. Next.js
+  and TypeScript frontend, FastAPI backend, Google Gemini for structured
+  extraction, deterministic scoring in Python.
+
+Tidepool (2023)
+- Open-source CLI for seeding local PostgreSQL databases from JSON fixtures.
+  Roughly 340 GitHub stars.
+
+SKILLS
+Languages: JavaScript, TypeScript, Python, SQL, HTML, CSS
+Frontend: React, Next.js, Tailwind CSS, Redux
+Backend: FastAPI, Node.js, Express, REST API design
+Data: PostgreSQL, Redis, SQLAlchemy
+Tools: Git, GitHub Actions, pytest, Jest, Figma
+
+EDUCATION
+B.S. Computer Science
+San Diego State University, 2018

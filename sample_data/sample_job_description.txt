@@ -1,0 +1,55 @@
+Senior Full-Stack Engineer
+Meridian Health Technologies - Remote (US)
+
+ABOUT THE ROLE
+
+Meridian Health Technologies builds scheduling and patient-communication
+software used by more than 900 clinics. We are looking for a Senior
+Full-Stack Engineer to join our Platform team, where you will own features
+end to end: the data model, the API, and the interface clinicians actually
+use every day.
+
+WHAT YOU'LL DO
+
+- Design, build and maintain REST API endpoints that power our web and mobile
+  clients.
+- Build accessible, responsive interfaces in React and TypeScript.
+- Model and query relational data in PostgreSQL, including writing and
+  reviewing schema migrations.
+- Deploy and operate services on AWS using Docker containers.
+- Participate in code review and help set engineering standards across the
+  team.
+- Mentor mid-level engineers and contribute to technical design discussions.
+- Work with product managers and designers to scope and break down work.
+
+WHAT WE'RE LOOKING FOR (REQUIRED)
+
+- 5+ years of professional software engineering experience.
+- Strong production experience with React and TypeScript.
+- Strong backend experience in Python.
+- Demonstrated experience designing and building REST APIs.
+- Working knowledge of PostgreSQL or a comparable relational database.
+- Experience with Docker and deploying to AWS.
+- Experience with automated testing and CI/CD pipelines.
+- Bachelor's degree in Computer Science or equivalent practical experience.
+
+NICE TO HAVE
+
+- Experience with Kubernetes.
+- Familiarity with GraphQL.
+- Exposure to healthcare data standards such as HL7 or FHIR.
+- Experience with Terraform or other infrastructure-as-code tooling.
+- Background in accessibility (WCAG) work.
+
+WHY YOU'LL LIKE IT HERE
+
+Remote-first team, four-day release cadence, and a real commitment to
+paying down technical debt. We use microservices where they earn their
+keep and a monolith everywhere else.
+
+Meridian Health Technologies is an equal opportunity employer.
+
+--------------------------------------------------------------------
+This is a completely fictional job description created for testing and
+demonstration purposes. Meridian Health Technologies is not a real company.
+--------------------------------------------------------------------
