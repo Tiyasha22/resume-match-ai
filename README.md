@@ -29,7 +29,8 @@ specific rule.
 
 | | |
 | --- | --- |
-| **Live app** | _see Deployment below_ |
+| **Live app** | **https://resumematch-ai-lyart.vercel.app** |
+| **API** | https://resumematch-api-flax.vercel.app ([health](https://resumematch-api-flax.vercel.app/health) · [docs](https://resumematch-api-flax.vercel.app/docs)) |
 | **Sample resume** | [`sample_data/sample_resume.pdf`](sample_data/sample_resume.pdf) |
 | **Sample job description** | [`sample_data/sample_job_description.txt`](sample_data/sample_job_description.txt) |
 
@@ -460,11 +461,22 @@ Two Vercel projects from this one repository.
 ### Backend
 
 1. New Project → import this repo → **Root Directory: `backend`**
-2. Vercel detects `api/index.py` as a Python function; `vercel.json` routes all
-   paths to it and allows a 60-second duration for the three Gemini calls.
-3. Environment variables: `GEMINI_API_KEY`, and `ALLOWED_ORIGINS` set to the
-   frontend URL once you have it.
-4. Deploy, then check `https://<backend>.vercel.app/health`.
+2. Vercel detects FastAPI and routes every path to `api/index.py`. The only job
+   of `vercel.json` is to raise `maxDuration` to 60 seconds, since three Gemini
+   calls do not fit in the 10-second default.
+3. Environment variables: `GEMINI_API_KEY` (required) and optionally
+   `GEMINI_MODEL`.
+4. Deploy, then check `https://<backend>.vercel.app/health` — it should report
+   `"gemini_configured": true`.
+
+> **Gotcha worth knowing.** An earlier version of `vercel.json` added
+> `"rewrites": [{"source": "/(.*)", "destination": "/api/index"}]`, which is the
+> configuration most FastAPI-on-Vercel guides show. It rewrites the *path the
+> function receives*, so FastAPI saw `/api/index` for every request and returned
+> 404 for `/health`, `/analyze` and `/docs` alike — while still responding, which
+> makes it look like a routing bug in your own app. Vercel's native FastAPI
+> detection already routes everything to the app, so the rewrite must be removed,
+> not fixed.
 
 ### Frontend
 
