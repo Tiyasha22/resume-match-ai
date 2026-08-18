@@ -7,8 +7,16 @@ hard-coded in the source.
 """
 
 import os
+from pathlib import Path
 
+from dotenv import load_dotenv
 from pydantic import BaseModel
+
+# Load backend/.env into the environment before any setting is read.
+# `override=False` means a real environment variable always wins, which is
+# what you want in production: Vercel injects the key directly and there is
+# no .env file there at all.
+load_dotenv(Path(__file__).resolve().parents[2] / ".env", override=False)
 
 
 class Settings(BaseModel):
@@ -19,9 +27,15 @@ class Settings(BaseModel):
     # required to import this module, so the test suite can run without one.
     gemini_api_key: str = os.getenv("GEMINI_API_KEY", "")
 
-    # Model id. Verified against the Gemini API model list (GA, Aug 2026).
-    # Overridable so the model can be swapped without a code change.
-    gemini_model: str = os.getenv("GEMINI_MODEL", "gemini-3.7-flash")
+    # Model id. Overridable so the model can be swapped without a code change.
+    #
+    # gemini-3.5-flash is the default because it was the most reliable and the
+    # fastest of the current Flash models when this was benchmarked (Aug 2026):
+    # 3/3 successful structured extractions at ~4.6s each, versus ~14s for
+    # gemini-3.6-flash and a consistent 503 "high demand" from the newly
+    # released gemini-3.7-flash. Speed matters here because the whole request
+    # has to finish inside the host's function timeout.
+    gemini_model: str = os.getenv("GEMINI_MODEL", "gemini-3.5-flash")
 
     # --- Uploads --------------------------------------------------------
     max_upload_bytes: int = int(os.getenv("MAX_UPLOAD_BYTES", 5 * 1024 * 1024))  # 5 MB

@@ -15,6 +15,7 @@ because "the API said it would" is not the same as "we checked".
 import asyncio
 import json
 import logging
+import time
 from typing import Type, TypeVar
 
 from pydantic import BaseModel, ValidationError
@@ -53,6 +54,22 @@ def get_client():
         _client = genai.Client(api_key=settings.gemini_api_key)
 
     return _client
+
+
+# A 429 or 5xx is usually a momentary capacity problem, not a broken request.
+# Retrying twice with a short backoff turns most of them into a success the
+# user never sees. Anything else (a bad key, a malformed request) will fail
+# again identically, so it is raised immediately.
+MAX_ATTEMPTS = 3
+RETRY_BACKOFF_SECONDS = (1.0, 3.0)
+
+
+def _is_transient(exc: Exception) -> bool:
+    text = str(exc).lower()
+    return any(
+        marker in text
+        for marker in ("429", "resource_exhausted", "500", "503", "unavailable", "internal", "deadline", "timeout")
+    )
 
 
 def _classify_error(exc: Exception) -> str:
@@ -95,19 +112,34 @@ def _generate_sync(prompt: str, system_instruction: str, schema: Type[T]) -> T:
         system_instruction=system_instruction,
         response_mime_type="application/json",
         response_schema=schema,
+        # This app gives the model no tools to call, so automatic function
+        # calling is switched off. Leaving it on makes the SDK log a warning
+        # on every request.
+        automatic_function_calling=types.AutomaticFunctionCallingConfig(disable=True),
         # Note: temperature / top_p / top_k were deprecated in the Gemini API
         # in July 2026, so they are intentionally not set here.
     )
 
-    try:
-        response = client.models.generate_content(
-            model=settings.gemini_model,
-            contents=prompt,
-            config=config,
-        )
-    except Exception as exc:  # noqa: BLE001 - SDK raises many exception types
-        logger.exception("Gemini request failed")
-        raise GeminiError(_classify_error(exc)) from exc
+    response = None
+    for attempt in range(1, MAX_ATTEMPTS + 1):
+        try:
+            response = client.models.generate_content(
+                model=settings.gemini_model,
+                contents=prompt,
+                config=config,
+            )
+            break
+        except Exception as exc:  # noqa: BLE001 - SDK raises many exception types
+            if _is_transient(exc) and attempt < MAX_ATTEMPTS:
+                delay = RETRY_BACKOFF_SECONDS[attempt - 1]
+                logger.warning(
+                    "Gemini call failed (attempt %d/%d), retrying in %.0fs: %s",
+                    attempt, MAX_ATTEMPTS, delay, exc,
+                )
+                time.sleep(delay)
+                continue
+            logger.exception("Gemini request failed after %d attempt(s)", attempt)
+            raise GeminiError(_classify_error(exc)) from exc
 
     # Happy path: the SDK already validated and built the object for us.
     parsed = getattr(response, "parsed", None)

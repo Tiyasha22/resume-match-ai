@@ -39,6 +39,10 @@ async function readErrorDetail(response: Response): Promise<string | null> {
 
 function messageForStatus(status: number): string {
   if (status === 413) return "That file is too large. Please upload a PDF under 5 MB.";
+  if (status === 504) {
+    // The host cut the function off before the AI finished.
+    return "The analysis took too long and timed out. Please try again — a shorter job description usually helps.";
+  }
   if (status === 429) return "Too many requests right now. Please wait a moment and try again.";
   if (status === 502 || status === 503) {
     return "The AI service is temporarily unavailable. Please try again shortly.";

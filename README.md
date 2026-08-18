@@ -58,7 +58,15 @@ AWS — so you see a realistic mix of matches and gaps rather than a perfect sco
 | --- | --- | --- |
 | Frontend | Next.js 16 (App Router), TypeScript, Tailwind CSS v4 | One page, fully typed, no state library needed |
 | Backend | FastAPI, Pydantic v2 | Pydantic models double as the API contract *and* the schema handed to Gemini |
-| AI | Google Gemini (`gemini-3.7-flash`) via the `google-genai` SDK | Native structured output against a JSON schema |
+| AI | Google Gemini (`gemini-3.5-flash`) via the `google-genai` SDK | Native structured output against a JSON schema |
+
+> **Why `gemini-3.5-flash` and not the newer 3.7?** Benchmarked in August 2026,
+> `gemini-3.7-flash` returned a 503 "high demand" on 3 of 3 structured
+> extractions, `gemini-3.6-flash` succeeded 3/3 but averaged 14s per call, and
+> `gemini-3.5-flash` succeeded 3/3 at ~4.6s. Since the whole request has to
+> finish inside the host's 60-second function timeout, speed and reliability
+> won. Change it with the `GEMINI_MODEL` environment variable — no code change
+> needed.
 | PDF | `pypdf` | Pure Python, no system dependencies |
 | Tests | pytest | 105 tests, no API key required |
 | Hosting | Vercel (frontend and backend) | Both deploy from this one repository |
@@ -281,7 +289,7 @@ Interactive docs at `/docs`.
 ### `GET /health`
 
 ```json
-{ "status": "ok", "gemini_configured": true, "model": "gemini-3.7-flash" }
+{ "status": "ok", "gemini_configured": true, "model": "gemini-3.5-flash" }
 ```
 
 ### `POST /analyze`
@@ -428,7 +436,7 @@ cd frontend && npm run build         # production build
 | Variable | Required | Default | Purpose |
 | --- | --- | --- | --- |
 | `GEMINI_API_KEY` | **Yes** | — | Google AI Studio key. Never committed. |
-| `GEMINI_MODEL` | No | `gemini-3.7-flash` | Model used for all three calls |
+| `GEMINI_MODEL` | No | `gemini-3.5-flash` | Model used for all three calls |
 | `ALLOWED_ORIGINS` | No | `*` | Comma-separated CORS origins |
 | `MAX_UPLOAD_BYTES` | No | `5242880` | 5 MB upload limit |
 | `MIN_RESUME_CHARS` | No | `200` | Below this, the PDF is treated as scanned |

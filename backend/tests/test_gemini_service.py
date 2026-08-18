@@ -108,3 +108,90 @@ def test_sdk_exception_becomes_a_user_facing_error(monkeypatch):
     _patch_client(monkeypatch, RuntimeError("429 RESOURCE_EXHAUSTED"))
     with pytest.raises(GeminiError, match="rate limit"):
         _generate_sync("p", "s", Tiny)
+
+
+# --- retry on transient failures -------------------------------------------
+
+
+@pytest.mark.parametrize(
+    "message,transient",
+    [
+        ("503 UNAVAILABLE high demand", True),
+        ("429 RESOURCE_EXHAUSTED", True),
+        ("500 INTERNAL", True),
+        ("504 Deadline exceeded", True),
+        ("403 API key not valid", False),   # retrying won't fix a bad key
+        ("400 INVALID_ARGUMENT", False),
+    ],
+)
+def test_transient_classification(message, transient):
+    from app.services.gemini_service import _is_transient
+
+    assert _is_transient(Exception(message)) is transient
+
+
+class FlakyModels:
+    """Fails `fail_times` times with a 503, then succeeds."""
+
+    def __init__(self, fail_times, response):
+        self.fail_times = fail_times
+        self.response = response
+        self.calls = 0
+
+    def generate_content(self, model, contents, config):
+        self.calls += 1
+        if self.calls <= self.fail_times:
+            raise RuntimeError("503 UNAVAILABLE. This model is experiencing high demand.")
+        return self.response
+
+
+def _patch_flaky(monkeypatch, fail_times, response):
+    models = FlakyModels(fail_times, response)
+
+    class FakeClient:
+        pass
+
+    FakeClient.models = models
+    monkeypatch.setattr(settings, "gemini_api_key", "test-key")
+    monkeypatch.setattr(gemini_service, "_client", FakeClient())
+    # Don't actually sleep between retries during tests.
+    monkeypatch.setattr(gemini_service.time, "sleep", lambda _: None)
+    return models
+
+
+def test_transient_failure_is_retried_and_succeeds(monkeypatch):
+    expected = Tiny(name="recovered", count=7)
+    models = _patch_flaky(monkeypatch, fail_times=2, response=FakeResponse(parsed=expected))
+
+    assert _generate_sync("p", "s", Tiny) is expected
+    assert models.calls == 3  # two failures, then success
+
+
+def test_retries_give_up_after_max_attempts(monkeypatch):
+    models = _patch_flaky(monkeypatch, fail_times=99, response=None)
+
+    with pytest.raises(GeminiError, match="temporarily unavailable"):
+        _generate_sync("p", "s", Tiny)
+    assert models.calls == gemini_service.MAX_ATTEMPTS
+
+
+def test_non_transient_failure_is_not_retried(monkeypatch):
+    """A bad API key fails identically every time — don't waste attempts."""
+
+    class AlwaysAuthError:
+        calls = 0
+
+        def generate_content(self, model, contents, config):
+            AlwaysAuthError.calls += 1
+            raise RuntimeError("403 PERMISSION_DENIED: API key not valid")
+
+    class FakeClient:
+        models = AlwaysAuthError()
+
+    monkeypatch.setattr(settings, "gemini_api_key", "test-key")
+    monkeypatch.setattr(gemini_service, "_client", FakeClient())
+    monkeypatch.setattr(gemini_service.time, "sleep", lambda _: None)
+
+    with pytest.raises(GeminiError, match="credentials"):
+        _generate_sync("p", "s", Tiny)
+    assert AlwaysAuthError.calls == 1
